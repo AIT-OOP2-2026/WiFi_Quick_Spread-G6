@@ -1,5 +1,10 @@
+from pathlib import Path
+
 from segno import helpers
 from module.input_check import input_check
+
+
+QR_IMAGE_PATH = Path(__file__).resolve().parents[1] / "image_qr" / "wifi_qr.png"
 
 
 def qr_generate(SSID, password):
@@ -12,7 +17,7 @@ def qr_generate(SSID, password):
         security="WPA"
     )
 
-    path = "qr_image/wifi_qr.png"
-    qr.save(path, scale=8)
+    QR_IMAGE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    qr.save(QR_IMAGE_PATH, scale=8)
 
-    return path
+    return str(QR_IMAGE_PATH)

@@ -1,6 +1,5 @@
 import tkinter as tk
-import os
-
+import module.qr_generate
 
 class WifiQRApp:
     def __init__(self, root: tk.Tk):
@@ -97,19 +96,21 @@ class WifiQRApp:
         self.qr_label = tk.Label(qr_frame, bg="white")
         self.qr_label.pack()
 
-        base_dir = os.path.dirname(os.path.abspath(__file__))
-        sample_qr_path = os.path.join(base_dir, "image_qr", "qr_example.png")
-        if os.path.exists(sample_qr_path):
-            self.qr_image = tk.PhotoImage(file=sample_qr_path)
-            self.qr_label.config(image=self.qr_image)
+        qr_path = module.qr_generate.QR_IMAGE_PATH
+        if qr_path.is_file():
+            self._show_qr_image(str(qr_path))
+
+    def _show_qr_image(self, path: str):
+        self.qr_image = tk.PhotoImage(file=path)
+        self.qr_label.config(image=self.qr_image)
 
     def on_create_click(self):
         ssid = self.ssid_entry.get()
         password = self.password_entry.get()
 
-        # TODO: 後から module/input_check.py と module/qr_generate.py をここで呼び出す
-        print(f"SSID: {ssid}, Password: {password}")
-        self.message_label.config(text="")
+        qr_path = module.qr_generate.qr_generate(ssid, password)
+        if qr_path is not None:
+            self._show_qr_image(qr_path)
 
 
 def run_gui():
