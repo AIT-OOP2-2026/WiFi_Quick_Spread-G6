@@ -1,14 +1,16 @@
 import tkinter as tk
+import os
 
 
 class WifiQRApp:
     def __init__(self, root: tk.Tk):
         self.root = root
         self.root.title("WiFi Quick Spread")
-        self.root.geometry("600x480")
+        self.root.geometry("800x650")
         self.root.resizable(False, False)
         self.root.configure(bg="white")
 
+        self.qr_image = None
         self._create_widgets()
 
     def _create_widgets(self):
@@ -26,6 +28,8 @@ class WifiQRApp:
         # 入力エリア（SSID・パスワード）
         form_frame = tk.Frame(self.root, bg="white")
         form_frame.pack(pady=5)
+        form_frame.grid_columnconfigure(0, minsize=110) 
+        form_frame.grid_columnconfigure(2, minsize=110)
 
         tk.Label(form_frame, text="SSID", font=("", 12), bg="white", fg="black").grid(
             row=0, column=0, sticky="e", padx=(0, 10), pady=6
@@ -78,6 +82,26 @@ class WifiQRApp:
             self.root, text="", bg="white", fg="red", font=("", 10)
         )
         self.message_label.pack(pady=(0, 10))
+
+        # サンプルQRコード表示
+        qr_frame = tk.Frame(
+            self.root,
+            bg="white",
+            relief="solid",
+            bd=1,
+            padx=8,
+            pady=8,
+        )
+        qr_frame.pack(pady=5)
+
+        self.qr_label = tk.Label(qr_frame, bg="white")
+        self.qr_label.pack()
+
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        sample_qr_path = os.path.join(base_dir, "image_qr", "qr_example.png")
+        if os.path.exists(sample_qr_path):
+            self.qr_image = tk.PhotoImage(file=sample_qr_path)
+            self.qr_label.config(image=self.qr_image)
 
     def on_create_click(self):
         ssid = self.ssid_entry.get()
