@@ -1,0 +1,94 @@
+import tkinter as tk
+
+
+class WifiQRApp:
+    def __init__(self, root: tk.Tk):
+        self.root = root
+        self.root.title("WiFi Quick Spread")
+        self.root.geometry("600x480")
+        self.root.resizable(False, False)
+        self.root.configure(bg="white")
+
+        self._create_widgets()
+
+    def _create_widgets(self):
+        # アプリ名（黒枠なし）
+        self.title_label = tk.Label(
+            self.root,
+            text="WiFi Quick Spread",
+            font=("", 18, "bold"),
+            bg="white",
+            fg="black",
+            pady=8,
+        )
+        self.title_label.pack(pady=(25, 20))
+
+        # 入力エリア（SSID・パスワード）
+        form_frame = tk.Frame(self.root, bg="white")
+        form_frame.pack(pady=5)
+
+        tk.Label(form_frame, text="SSID", font=("", 12), bg="white", fg="black").grid(
+            row=0, column=0, sticky="e", padx=(0, 10), pady=6
+        )
+        self.ssid_entry = tk.Entry(
+            form_frame,
+            width=28,
+            font=("", 12),
+            bg="white",
+            fg="black",
+            insertbackground="black",
+            highlightbackground="black",
+            highlightcolor="black",
+            highlightthickness=1,
+            relief="flat",
+        )
+        self.ssid_entry.grid(row=0, column=1, pady=6)
+
+        tk.Label(form_frame, text="パスワード", font=("", 12), bg="white", fg="black").grid(
+            row=1, column=0, sticky="e", padx=(0, 10), pady=6
+        )
+        self.password_entry = tk.Entry(
+            form_frame,
+            width=28,
+            font=("", 12),
+            bg="white",
+            fg="black",
+            insertbackground="black",
+            highlightbackground="black",
+            highlightcolor="black",
+            highlightthickness=1,
+            relief="flat",
+        )
+        self.password_entry.grid(row=1, column=1, pady=6)
+
+        # 作成ボタン
+        self.create_button = tk.Button(
+            self.root,
+            text="作成",
+            width=12,
+            font=("", 12),
+            fg="black",
+            highlightbackground="white",
+            command=self.on_create_click,
+        )
+        self.create_button.pack(pady=(15, 5))
+
+        # エラーメッセージ表示用（未入力時などに使用）
+        self.message_label = tk.Label(
+            self.root, text="", bg="white", fg="red", font=("", 10)
+        )
+        self.message_label.pack(pady=(0, 10))
+
+    def on_create_click(self):
+        ssid = self.ssid_entry.get()
+        password = self.password_entry.get()
+
+        # TODO: 後から module/input_check.py と module/qr_generate.py をここで呼び出す
+        print(f"SSID: {ssid}, Password: {password}")
+        self.message_label.config(text="")
+
+
+def run_gui():
+    root = tk.Tk()
+    WifiQRApp(root)
+    root.mainloop()
