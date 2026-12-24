@@ -48,6 +48,20 @@ class WifiQRApp:
         )
         self.ssid_entry.grid(row=0, column=1, pady=6)
 
+        #表示/非表示の切り替えチェックボックス
+        self.show_password_var = tk.BooleanVar(value=False)
+        self.show_password_check = tk.Checkbutton(
+            form_frame,
+            text="表示",
+            variable=self.show_password_var,
+            command=self.toggle_password,
+            bg="white",
+            fg="black",
+            activebackground="white",
+            font=("", 11),
+        )
+        self.show_password_check.grid(row=1, column=2, sticky="w", padx=(10, 0), pady=6)
+
         tk.Label(form_frame, text="パスワード", font=("", 12), bg="white", fg="black").grid(
             row=1, column=0, sticky="e", padx=(0, 10), pady=6
         )
@@ -62,6 +76,7 @@ class WifiQRApp:
             highlightcolor="black",
             highlightthickness=1,
             relief="flat",
+            show="●",
         )
         self.password_entry.grid(row=1, column=1, pady=6)
 
@@ -103,6 +118,13 @@ class WifiQRApp:
             self.qr_image = tk.PhotoImage(file=sample_qr_path)
             self.qr_label.config(image=self.qr_image)
 
+    #パスワードの表示・非表示を切り替える
+    def toggle_password(self):
+        if self.show_password_var.get():
+            self.password_entry.config(show="")
+        else:
+            self.password_entry.config(show="●")
+    
     def on_create_click(self):
         ssid = self.ssid_entry.get()
         password = self.password_entry.get()
