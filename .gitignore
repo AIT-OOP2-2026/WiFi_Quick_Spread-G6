@@ -6,9 +6,8 @@ __pycache__/
 .venv/
 venv/
 
-# 生成したQRコード（qr_example.pngは除く）
-qr_image/*.png
-!qr_image/qr_example.png
+# 生成したQRコード
+/image_qr/wifi_qr.png
 
 # エディタやOSのファイル
 .vscode/
